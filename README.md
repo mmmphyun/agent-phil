@@ -11,10 +11,12 @@
 
 | 주차 | 핵심 주제 | 주요 구현 대상 |
 | --- | --- | --- |
-| 1주차 | OS 격리 샌드박스 | `cgroup v2`, 비특권 `namespaces`, `pivot_root`, `seccomp-bpf`, 논블로킹 파이프 상한 제어 |
-| 2주차 | 원시 에이전트 루프 | 순수 HTTP/SSE 스트리밍 클라이언트, ReAct 루프, 엄격한 JSON Schema 파서, 컨텍스트 압축기 |
-| 3주차 | 상태, 정책 게이트, MCP | SQLite 체크포인트 저장소, 화이트리스트·승인 게이트·멱등키, 경량 JSON-RPC 2.0 MCP 서버 |
-| 4주차 | 관측성 및 평가 하네스 | 단계별 구조화 트레이스 로거, 골든 시나리오 자동 평가 러너, 가드레일·지연시간 벤치마크 |
+| 1주차 | OS 격리 샌드박스 | `cgroup v2`, 비특권 `namespaces`, `pivot_root`, `seccomp-bpf`, 논블로킹 파이프 상한 제어, `SandboxBackend` 추상화 분리 |
+| 2주차 | 원시 에이전트 루프 | 순수 HTTP/SSE 스트리밍 클라이언트(공식 Gemini API 기본), ReAct 루프, 엄격한 JSON Schema 파서, 컨텍스트 압축기 |
+| 3주차 | 상태, 정책 게이트, MCP, A2A | SQLite 체크포인트 저장소, 화이트리스트·승인 게이트·멱등키, SQLite FTS5 RAG 기반 JSON-RPC 2.0 MCP 서버, 최소 A2A 엔드포인트(`/.well-known/agent.json`, `tasks/send`) |
+| 4주차 | 관측성, 평가 하네스, 클라우드 배포 | 단계별 구조화 트레이스 로거, 골든 시나리오 자동 평가 러너, 가드레일·지연시간 벤치마크, GCP Cloud Run + 최소 권한 IAM 배포(선택) |
+
+- **샌드박스 백엔드 분리**: 로컬 WSL2·Linux에서는 `LinuxKernelSandbox`(`cgroup v2`·`pivot_root`·`seccomp`)를 실행합니다. Cloud Run(gVisor) 환경에서는 중첩 커널 네임스페이스 제약을 피하기 위해 `SubprocessBoundedSandbox` 어댑터로 전환합니다.
 
 ## 브랜치 및 커밋 규약
 
