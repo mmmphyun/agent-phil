@@ -1,0 +1,31 @@
+# Python 빌드 및 캐시
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# 가상환경
+.venv/
+venv/
+
+# 도구 캐시
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# 환경 변수 및 시크릿
+.env
+.env.*
+!.env.example
+
+# 로컬 상태 저장소 및 샌드박스 런타임
+*.db
+*.sqlite*
+.sandbox/
+
+# OS 및 에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
